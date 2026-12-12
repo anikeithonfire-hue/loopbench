@@ -1,0 +1,281 @@
+:root {
+  color-scheme: dark;
+  --mint: #abf4c8;
+  --line: #29383c;
+  --dim: #9db0b4;
+  --paper: #142024;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0b1417;
+  color: #eef5f4;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1180px, 93%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.nav,
+.brand,
+.row,
+.intro,
+.actions,
+.legend,
+.guard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav {
+  height: 74px;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  font-weight: 680;
+}
+.nav .tag {
+  margin-left: 12px;
+}
+.nav button {
+  margin-left: auto;
+}
+.tag,
+.eyebrow,
+#readout,
+output,
+.baseline {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  color: var(--dim);
+}
+.tag,
+.eyebrow {
+  letter-spacing: 1px;
+}
+.eyebrow,
+output,
+#mode {
+  color: var(--mint);
+}
+button {
+  border: 1px solid #465759;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--mint);
+}
+button.primary {
+  color: #0c2421;
+  background: var(--mint);
+}
+button.primary:hover {
+  background: #dbffe8;
+}
+.intro,
+.row {
+  justify-content: space-between;
+}
+.intro {
+  margin: 32px 0 23px;
+  align-items: flex-end;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -1.2px;
+  line-height: 1.25;
+  margin-top: 6px;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 20px;
+}
+aside,
+article,
+.metrics {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+aside,
+article {
+  padding: 22px 24px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin-top: 17px;
+}
+output {
+  font-size: 14px;
+}
+input {
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 13px 0 22px;
+}
+.guard {
+  gap: 7px;
+}
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.rule {
+  margin-top: 21px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.note,
+.legend,
+details {
+  color: var(--dim);
+  font-size: 13px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 19px 0;
+  margin-bottom: 18px;
+}
+.metric {
+  padding: 0 22px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.metric + .metric {
+  border-left: 1px solid var(--line);
+}
+strong {
+  display: block;
+  color: white;
+  font: 600 clamp(19px, 2vw, 27px)/1.5 system-ui;
+  font-variant-numeric: tabular-nums;
+}
+small {
+  font-size: 12px;
+  color: var(--dim);
+  font-weight: 400;
+}
+.legend {
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 8px 0 10px;
+}
+.legend span:before {
+  display: inline-block;
+  content: "";
+  width: 16px;
+  border-top: 3px solid var(--mint);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.legend span:nth-child(2):before {
+  border-top: 2px dashed #e9ecf0;
+}
+.legend span:nth-child(3):before {
+  border-color: #ffb774;
+}
+.legend span:nth-child(4):before {
+  border-color: #c7adff;
+}
+#graph svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+.baseline {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 8px;
+}
+details {
+  padding: 20px 0 30px;
+}
+summary {
+  cursor: pointer;
+}
+details p {
+  margin: 10px 0;
+  max-width: 80ch;
+}
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    order: 2;
+  }
+  #controls,
+  #plant {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .nav .tag {
+    display: none;
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    margin: 20px 0;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 12px;
+  }
+  .metric:nth-child(3) {
+    border: 0;
+  }
+  article,
+  aside {
+    padding: 16px;
+  }
+  .legend {
+    gap: 9px;
+    font-size: 11px;
+  }
+  #controls,
+  #plant {
+    display: block;
+  }
+  .plothead {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  #readout {
+    font-size: 11px;
+  }
+}
