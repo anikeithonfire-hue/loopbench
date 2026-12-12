@@ -4,7 +4,7 @@ If the controller output is already at 100%, what happens to the integral term?
 
 It can keep increasing. So even when the process reaches the setpoint, the controller can take a while to back off. It's much easier to see this on a graph. I put the controller and the process on the same plot so you can see exactly when it happens.
 
-Download the repository and open **index.html** in your browser. That's it. The simulation runs locally.
+**[Try LoopBench in your browser](https://anikeithonfire-hue.github.io/loopbench/)** or download the repository and open **index.html** offline. The simulation runs locally.
 
 ## Reproduce a windup experiment
 
