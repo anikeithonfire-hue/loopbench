@@ -8,6 +8,8 @@ It can keep increasing. So even when the process reaches the setpoint, the contr
 
 ## Reproduce a windup experiment
 
+[Open the comparison with both curves already plotted](https://anikeithonfire-hue.github.io/loopbench/#windup). The purple dashed line is the protected controller. Reset returns to the standard settings. To set up the comparison yourself, follow these steps.
+
 1. Start with **Reset**, then set integral time to **3 s**.
 2. Choose **Save baseline** with anti-windup enabled.
 3. Clear **Anti-windup**. The dashed purple line keeps the earlier process response visible.

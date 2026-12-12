@@ -43,3 +43,22 @@ test("reject invalid parameters", () => {
 test("CSV includes one header and every sample", () => {
   assert.equal(csv(simulate().rows).split("\n").length, 1802);
 });
+
+test("the shared experiment reproduces the two documented curves", () => {
+  const { experiment } = require("./engine");
+  const { state, baseline } = experiment("#windup");
+  assert.equal(simulate(state).overshoot.toFixed(1), "51.8");
+  assert.equal(simulate({ ...state, ...baseline }).overshoot.toFixed(1), "15.1");
+});
+
+test("loading a preset leaves default and unknown links alone", () => {
+  const { experiment, defaults } = require("./engine");
+  experiment("#windup").state.ti = 20;
+  assert.equal(experiment("#windup").state.ti, 3);
+  for (const hash of ["", "#other"]) {
+    const { state, baseline } = experiment(hash);
+    assert.deepEqual(state, defaults);
+    assert.equal(state.ti, 8);
+    assert.equal(baseline, null);
+  }
+});
