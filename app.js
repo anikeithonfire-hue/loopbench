@@ -8,8 +8,12 @@ const fields = [
   ["delay", "Dead time", 0, 12, 0.5, " s"],
   ["load", "Load magnitude", 0, 40, 1, " units"],
 ];
-const state = { ...Loop.defaults };
-let baseline, current;
+let { state, baseline } = Loop.experiment(location.hash);
+let current;
+window.addEventListener("hashchange", () => {
+  ({ state, baseline } = Loop.experiment(location.hash));
+  render();
+});
 
 for (const [index, [id, name, min, max, step]] of fields.entries()) {
   const label = document.createElement("label");
@@ -31,8 +35,11 @@ byId("save").onclick = () => {
   render();
 };
 byId("reset").onclick = () => {
-  Object.assign(state, Loop.defaults);
-  baseline = null;
+  if (location.hash) {
+    location.hash = "";
+    return;
+  }
+  ({ state, baseline } = Loop.experiment(""));
   render();
 };
 byId("export").onclick = () => {

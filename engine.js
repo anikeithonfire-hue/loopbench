@@ -70,6 +70,15 @@ const Loop = (() => {
       ),
     ].join("\n");
   }
-  return { simulate, csv, defaults };
+  // Keep shared presets independent of the mutable controls and of each other.
+  function experiment(hash) {
+    if (hash !== "#windup") return { state: { ...defaults }, baseline: null };
+    const { kp, td } = defaults;
+    return {
+      state: { ...defaults, ti: 3, guard: false },
+      baseline: { kp, ti: 3, td, guard: true },
+    };
+  }
+  return { simulate, csv, defaults, experiment };
 })();
 if (typeof module !== "undefined") module.exports = Loop;
