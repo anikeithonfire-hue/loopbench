@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LoopBench · PID simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#abf4c8" />
+            <path
+              d="M5 24H11Q12 5 17 11T24 17H31"
+              fill="none"
+              stroke="#102725"
+              stroke-width="3"
+            /></svg
+          >LoopBench
+        </div>
+        <span class="tag">CONTROL LAB &nbsp; / &nbsp; 01</span>
+        <button id="export">Export CSV ↓</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PID SIMULATOR</p>
+          <h1>Step response &amp; recovery</h1>
+        </div>
+        <div class="actions">
+          <button id="reset">Reset</button
+          ><button class="primary" id="save">Save baseline</button>
+        </div>
+      </section>
+      <div class="layout">
+        <aside>
+          <div class="row">
+            <h2>Controller</h2>
+            <span class="tag" id="mode">PID</span>
+          </div>
+          <div id="controls"></div>
+          <label class="guard"
+            ><input id="guard" type="checkbox" checked /> Anti-windup</label
+          >
+          <h2 class="rule">Process</h2>
+          <div id="plant"></div>
+          <p class="note">
+            The target rises from 25 to 70 at 10 s. A sustained load reduces the
+            process input at 90 s.
+          </p>
+        </aside>
+        <section class="monitor">
+          <div class="metrics" aria-live="polite" id="stats"></div>
+          <article>
+            <div class="row plothead">
+              <h2>Time response</h2>
+              <span id="readout">180 s run</span>
+            </div>
+            <div class="legend">
+              <span>Process</span><span>Target</span><span>Output</span
+              ><span hidden id="basekey">Baseline PV</span>
+            </div>
+            <div id="graph"></div>
+            <div class="baseline" id="comparison">
+              Save a baseline to compare tunings on the same process.
+            </div>
+          </article>
+        </section>
+      </div>
+      <details>
+        <summary>How the experiment works</summary>
+        <p>
+          The model is a first-order lag with a transport delay and unit gain.
+          The actuator is limited to 0–100. Changing the process reruns both
+          controllers. Set integral time to zero to disable integration. The
+          derivative uses filtered process measurements.
+        </p>
+        <p>
+          IAE integrates absolute tracking error over 180 seconds. Overshoot
+          uses the 45-unit step before the load arrives. Travel sums absolute
+          output changes. At limit measures time spent at either actuator limit.
+          All signals use normalized units.
+        </p>
+        <p>
+          Try a short integral time and a long delay, then compare with
+          anti-windup switched off. This is a simulation for learning only.
+        </p>
+      </details>
+    </main>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
